@@ -19,6 +19,13 @@ static size_t terminal_column;
 static uint8_t terminal_color;
 static uint16_t* terminal_buffer;
 
+static inline void terminal_clamp_cursor(void) {
+	if (terminal_row >= VGA_HEIGHT)
+		terminal_row = VGA_HEIGHT - 1;
+	if (terminal_column >= VGA_WIDTH)
+		terminal_column = VGA_WIDTH - 1;
+}
+
 // Initialize the terminal
 void terminal_initialize() {
 	terminal_row = 0;
@@ -38,11 +45,15 @@ void terminal_setcolor(uint8_t color) {
 }
 
 void terminal_putentryat(unsigned char c, uint8_t color, size_t x, size_t y) {
+	if (x >= VGA_WIDTH || y >= VGA_HEIGHT) {
+		return;
+	}
 	const size_t index = y * VGA_WIDTH + x;
 	terminal_buffer[index] = vga_entry(c, color);
 }
 
 void terminal_scroll() {
+	terminal_clamp_cursor();
 	// Move each line up by one
 	for (size_t y = 1; y < VGA_HEIGHT; y++) {
 		for (size_t x = 0; x < VGA_WIDTH; x++) {
@@ -59,9 +70,11 @@ void terminal_scroll() {
 	// Move cursor to the last line
 	terminal_row = VGA_HEIGHT - 1;
 	terminal_column = 0;
+	terminal_clamp_cursor();
 }
 
 void terminal_putchar(char c) {
+	terminal_clamp_cursor();
 	unsigned char uc = c;
 	if (c == '\n') {
 		terminal_column = 0;
@@ -85,6 +98,9 @@ void terminal_tab(size_t spaces) {
 }
 
 void terminal_backspace() {
+	if (terminal_row == 0 && terminal_column == 0) {
+		return;
+	}
 	if (terminal_column == 0) {
 		if (terminal_row > 0) {
 			terminal_row--;
@@ -123,6 +139,7 @@ void terminal_clear() {
 }
 
 void terminal_setcursorpos(size_t row, size_t column) {
+	terminal_clamp_cursor();
 	uint16_t pos = row * VGA_WIDTH + column;
 
 	outb(0x3D4, 0x0F);
