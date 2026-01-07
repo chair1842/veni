@@ -42,8 +42,8 @@ void kearly() {
     printf("IRQs unmasked.\n");
     
     // Initialize physical memory manager
-    // Start after kernel end, use first 16MB for now
-    pmm_init((uint32_t)&kernel_end, 16 * 1024 * 1024);
+    // Start after kernel end, use first 64MB for now
+    pmm_init((uint32_t)&kernel_end, 64 * 1024 * 1024);
     printf("Physical Memory Manager initialized.\n");
     
     // Initialize virtual memory manager
