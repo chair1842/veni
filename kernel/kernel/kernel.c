@@ -9,11 +9,15 @@
 
 // Main kernel entry point
 void kernel_main() {
+    dlg_log("kernel_main entry\n");
     terminal_clear();
+    dlg_log("terminal cleared\n");
 
     int random = vfs_open("/veni/dvcf/random");
+    dlg_log("opened random device\n");
     if (random >= 0) {
         printf("Random device opened with fd %d\n", random);
+        dlg_log("reading random buffer\n");
 
         uint8_t buffer[16];
 
@@ -29,9 +33,11 @@ void kernel_main() {
     }
 
     int kbd = vfs_open("/veni/dvcf/kbd");
+    dlg_log("opened keyboard device\n");
     if (kbd >= 0) {
         printf("Keyboard device opened with fd %d\n", kbd);
         printf("Waiting for keyboard input... Press 'q' to quit.\n");
+        dlg_log("entering keyboard read loop\n");
 
         while (1) {
             KeyPacket_t pkt = {0};
@@ -48,6 +54,7 @@ void kernel_main() {
             }
 
             if (pkt.keycode == KEY_Q && pkt.pressed) {
+                dlg_log("q pressed, exiting loop\n");
                 break; // Quit on 'q' press
             }
         }
@@ -58,6 +65,7 @@ void kernel_main() {
     }
 
     printf("\n\nIt is done\n");
+    dlg_log("kernel_main completed\n");
 
     while (1) {} // never return
 }

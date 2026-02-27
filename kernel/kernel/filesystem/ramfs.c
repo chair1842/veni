@@ -1,6 +1,8 @@
 /* RAMFS filesystem implementation */
 
 #include <kernel/vfs.h>
+#include <kernel/kdelog.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stddef.h>
@@ -71,6 +73,7 @@ static int ramfs_find_inode(const char *path) {
 
 // Initialize RAMFS
 void ramfs_init() {
+    dlg_log("ramfs_init\n");
     for (int i = 0; i < RAMFS_MAX_FILES; i++) {
         inodes[i].used = 0;
     }
@@ -84,6 +87,7 @@ void ramfs_init() {
 }
 
 int ramfs_create(vfs_filesystem_t *fs, const char *path) {
+    dlg_log("ramfs_create\n");
     (void)fs;
     if (!path) return -1;
 
@@ -128,11 +132,13 @@ int ramfs_create(vfs_filesystem_t *fs, const char *path) {
 }
 
 int ramfs_open(vfs_filesystem_t *fs, const char *path) {
+    dlg_log("ramfs_open\n");
     (void)fs;
     return ramfs_find_inode(path);
 }
 
 size_t ramfs_read(vfs_filesystem_t *fs, void *fd, void *buf, size_t size, size_t *offset) {
+    dlg_log("ramfs_read\n");
     (void)fs;
     int idx = (int)(uintptr_t)fd;
     if (idx < 0 || idx >= RAMFS_MAX_FILES || !inodes[idx].used || inodes[idx].type != 0) {
@@ -159,6 +165,7 @@ size_t ramfs_read(vfs_filesystem_t *fs, void *fd, void *buf, size_t size, size_t
 }
 
 size_t ramfs_write(vfs_filesystem_t *fs, void *fd, const void *buf, size_t size, size_t *offset) {
+    dlg_log("ramfs_write\n");
 	(void)fs;
 	int idx = (int)(uintptr_t)fd;
 	if (idx < 0 || idx >= RAMFS_MAX_FILES || !inodes[idx].used || inodes[idx].type != 0) {

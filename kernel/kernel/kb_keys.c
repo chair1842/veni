@@ -1,4 +1,5 @@
 #include <kernel/kb_keys.h>
+#include <kernel/kdelog.h>
 #include <stdio.h>
 
 static char keycode_to_ascii[74] = {
@@ -29,6 +30,7 @@ static char keycode_to_ascii_caps[74] = {
 };
 
 char key_to_ascii(KeyPacket_t pkt) {
+    dlg_log("kb_keys: key_to_ascii called\n");
 	if (!pkt.pressed)
 		return 0;
 

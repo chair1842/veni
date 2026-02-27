@@ -1,5 +1,6 @@
 #include <kernel/vmm.h>
 #include <kernel/pmm.h>
+#include <kernel/kdelog.h>
 
 // Page directory structure
 typedef struct {
@@ -16,6 +17,7 @@ static page_directory_t* kernel_directory;
 static void page_fault_handler();
 
 void vmm_init() {
+    dlg_log("vmm_init\n");
     // Allocate kernel page directory
     kernel_directory = (page_directory_t*)pmm_alloc_page();
     
@@ -40,6 +42,7 @@ void vmm_init() {
 }
 
 void map_page(uint32_t virtual_addr, uint32_t physical_addr, uint32_t flags) {
+    dlg_log("map_page called\n");
     uint32_t pd_index = virtual_addr >> 22;
     uint32_t pt_index = (virtual_addr >> 12) & 0x3FF;
 
@@ -63,9 +66,11 @@ void map_page(uint32_t virtual_addr, uint32_t physical_addr, uint32_t flags) {
 
     // Invalidate TLB entry
     asm volatile("invlpg (%0)" : : "r"(virtual_addr));
+    dlg_log("map_page done\n");
 }
 
 void unmap_page(uint32_t virtual_addr) {
+    dlg_log("unmap_page\n");
     uint32_t pd_index = virtual_addr >> 22;
     uint32_t pt_index = (virtual_addr >> 12) & 0x3FF;
 
@@ -76,9 +81,11 @@ void unmap_page(uint32_t virtual_addr) {
         // Invalidate TLB entry
         asm volatile("invlpg (%0)" : : "r"(virtual_addr));
     }
+    dlg_log("unmap_page done\n");
 }
 
 uint32_t get_physical_address(uint32_t virtual_addr) {
+    dlg_log("get_physical_address\n");
     uint32_t pd_index = virtual_addr >> 22;
     uint32_t pt_index = (virtual_addr >> 12) & 0x3FF;
     uint32_t offset = virtual_addr & 0xFFF;

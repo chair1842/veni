@@ -1,6 +1,8 @@
 /* DVCFS Implementation */
 #include "dvcfs.h"
 #include <kernel/vfs.h>
+#include <kernel/kdelog.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
@@ -94,6 +96,7 @@ static vfs_file_ops_t random_ops = {
 
 // Initialize DVCFS
 void dvcfs_init() {
+    dlg_log("dvcfs_init\n");
     for (int i = 0; i < DVCFS_MAX_DEVICES; i++) {
         devices[i].used = 0;
     }
@@ -106,6 +109,7 @@ void dvcfs_init() {
 
 // Create VFS nodes for registered devices under the given root
 void dvcfs_create_nodes(vfs_node_t *root) {
+    dlg_log("dvcfs_create_nodes\n");
     if (!root) return;
 
     for (int i = 0; i < DVCFS_MAX_DEVICES; i++) {
@@ -150,6 +154,7 @@ void dvcfs_create_nodes(vfs_node_t *root) {
 
 // Register a device
 int dvcfs_regdvc(const char *dvc_name, vfs_file_ops_t *ops, void *data) {
+    dlg_log("dvcfs_regdvc\n");
     if (!dvc_name || !ops) return -1;
 
     for (int i = 0; i < DVCFS_MAX_DEVICES; i++) {
@@ -166,6 +171,7 @@ int dvcfs_regdvc(const char *dvc_name, vfs_file_ops_t *ops, void *data) {
 }
 
 int dvcfs_unregdvc(const char *dvc_name) {
+    dlg_log("dvcfs_unregdvc\n");
     if (!dvc_name) return -1;
 
     for (int i = 0; i < DVCFS_MAX_DEVICES; i++) {
@@ -197,6 +203,7 @@ int dvcfs_create(vfs_filesystem_t *fs, const char *path) {
 }
 
 int dvcfs_open(vfs_filesystem_t *fs, const char *path) {
+    dlg_log("dvcfs_open\n");
     (void)fs;
     if (!path) return -1;
 
@@ -211,6 +218,7 @@ int dvcfs_open(vfs_filesystem_t *fs, const char *path) {
 }
 
 size_t dvcfs_read(vfs_filesystem_t *fs, void *fd, void *buf, size_t size, size_t *offset) {
+    dlg_log("dvcfs_read\n");
     (void)fs;
     int idx = (int)(uintptr_t)fd;
     if (idx < 0 || idx >= DVCFS_MAX_DEVICES || !devices[idx].used) return 0;
@@ -223,6 +231,7 @@ size_t dvcfs_read(vfs_filesystem_t *fs, void *fd, void *buf, size_t size, size_t
 }
 
 size_t dvcfs_write(vfs_filesystem_t *fs, void *fd, const void *buf, size_t size, size_t *offset) {
+    dlg_log("dvcfs_write\n");
     (void)fs;
     int idx = (int)(uintptr_t)fd;
     if (idx < 0 || idx >= DVCFS_MAX_DEVICES || !devices[idx].used) return 0;
@@ -234,6 +243,7 @@ size_t dvcfs_write(vfs_filesystem_t *fs, void *fd, const void *buf, size_t size,
 }
 
 int dvcfs_close(vfs_filesystem_t *fs, void *fd) {
+    dlg_log("dvcfs_close\n");
     (void)fs;
     int idx = (int)(uintptr_t)fd;
     if (idx < 0 || idx >= DVCFS_MAX_DEVICES || !devices[idx].used) return -1;
@@ -266,6 +276,7 @@ int dvcfs_rmdir(vfs_filesystem_t *fs, const char *path) {
 }
 
 int dvcfs_stat(vfs_filesystem_t *fs, const char *path, vfs_stat_t *st) {
+    dlg_log("dvcfs_stat\n");
     (void)fs;
     if (!path || !st) return -1;
 

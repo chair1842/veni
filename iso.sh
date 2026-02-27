@@ -1,5 +1,7 @@
 #!/bin/sh
-set -e
+set -ex
+
+echo "=== iso.sh: building and preparing iso ==="
 . ./build.sh
 
 mkdir -p isodir

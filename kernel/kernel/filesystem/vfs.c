@@ -2,6 +2,7 @@
 
 #include <kernel/vfs.h>
 #include <kernel/io.h>
+#include <kernel/kdelog.h>
 #include "ramfs.h"
 #include <string.h>
 #include <stdlib.h>
@@ -89,6 +90,7 @@ static void vfs_free_node(vfs_node_t *node) {
 
 // Resolve a path like "/dir/sub/file"
 vfs_node_t *vfs_resolve(const char *path) {
+	dlg_log("vfs_resolve\n");
 	if (!path || path[0] != '/' || vfs_mount_count == 0) return NULL;
 
 	// Find the best mount
@@ -140,6 +142,7 @@ static void free_fd(int fd) {
 
 // Initialize the VFS
 void vfs_init() {
+	dlg_log("vfs_init\n");
 	for (int i = 0; i < VFS_MAX_OPEN; i++) {
 		vfs_files[i].used = 0;
 	}
@@ -148,6 +151,7 @@ void vfs_init() {
 
 // Create a new file, path must start with '/' and be absolute
 int vfs_create(const char *path) {
+    dlg_log("vfs_create\n");
 	if (!path || path[0] != '/' || vfs_mount_count == 0) {
 		return -1;
 	}
@@ -272,6 +276,7 @@ int vfs_create(const char *path) {
 
 // Open an existing file
 int vfs_open(const char *path) {
+    dlg_log("vfs_open\n");
 	vfs_node_t *node = vfs_resolve(path);
 	if (!node) return -1;
 
@@ -284,6 +289,7 @@ int vfs_open(const char *path) {
 
 // Read data from a file
 size_t vfs_read(int fd, void *buf, size_t size) {
+    dlg_log("vfs_read\n");
 	if (fd < 0 || fd >= VFS_MAX_OPEN || !vfs_files[fd].used) {
 		return 0;
 	}
@@ -294,6 +300,7 @@ size_t vfs_read(int fd, void *buf, size_t size) {
 
 // Write data to a file
 size_t vfs_write(int fd, const void *buf, size_t size) {
+    dlg_log("vfs_write\n");
 	if (fd < 0 || fd >= VFS_MAX_OPEN || !vfs_files[fd].used) {
 		return 0;
 	}
@@ -304,6 +311,7 @@ size_t vfs_write(int fd, const void *buf, size_t size) {
 
 // Set the file offset
 int vfs_lseek(int fd, size_t offset) {
+    dlg_log("vfs_lseek\n");
 	if (fd < 0 || fd >= VFS_MAX_OPEN || !vfs_files[fd].used) {
 		return -1;
 	}
@@ -313,6 +321,7 @@ int vfs_lseek(int fd, size_t offset) {
 }
 
 int vfs_close(int fd) {
+    dlg_log("vfs_close\n");
 	if (fd < 0 || fd >= VFS_MAX_OPEN || !vfs_files[fd].used) {
 		return -1;
 	}
@@ -324,6 +333,7 @@ int vfs_close(int fd) {
 }
 
 int vfs_unlink(const char *path) {
+    dlg_log("vfs_unlink\n");
 	vfs_node_t *node = vfs_resolve(path);
 	if (!node || !node->parent) return -1;
 
@@ -341,6 +351,7 @@ int vfs_unlink(const char *path) {
 }
 
 int vfs_mkdir(const char *path) {
+    dlg_log("vfs_mkdir\n");
 	if (!path || path[0] != '/' || vfs_mount_count == 0) {
 		return -1;
 	}
@@ -355,6 +366,7 @@ int vfs_mkdir(const char *path) {
 }
 
 int vfs_rmdir(const char *path) {
+    dlg_log("vfs_rmdir\n");
 	if (!path || path[0] != '/' || vfs_mount_count == 0) {
 		return -1;
 	}
@@ -369,6 +381,7 @@ int vfs_rmdir(const char *path) {
 }
 
 int vfs_stat(const char *path, vfs_stat_t *st) {
+    dlg_log("vfs_stat\n");
 	if (!path || path[0] != '/' || vfs_mount_count == 0) {
 		return -1;
 	}
@@ -383,6 +396,7 @@ int vfs_stat(const char *path, vfs_stat_t *st) {
 }
 
 int vfs_unmount(const char *path) {
+    dlg_log("vfs_unmount\n");
 	vfs_mount_t *mount = find_mount(path);
 	if (!mount || strcmp(mount->mount_path, path) != 0) return -1;
 
@@ -403,6 +417,7 @@ int vfs_unmount(const char *path) {
 
 // Mount a filesystem
 int vfs_mount(vfs_filesystem_t *fs, const char *path) {
+    dlg_log("vfs_mount\n");
 	if (vfs_mount_count >= VFS_MAX_FS) return -1;
 
 	// Allocate root node

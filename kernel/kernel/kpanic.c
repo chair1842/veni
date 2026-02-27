@@ -1,9 +1,13 @@
 /* Kernel panic implementation */
 #include <kernel/kpanic.h>
 #include <kernel/tty.h>
+#include <kernel/kdelog.h>
 #include <stdio.h>
 
 void kpanic(const char* message) {
+    dlg_log("kpanic invoked\n");
+    dlg_log(message);
+    dlg_log("\n");
     // Disable interrupts
     __asm__ volatile ("cli");
 
