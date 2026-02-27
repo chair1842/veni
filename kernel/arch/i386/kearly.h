@@ -15,6 +15,7 @@
 #include "drivers/keyboard/keyboard.h"
 #include <stdlib.h>
 #include <string.h>
+#include <kernel/kdelog.h>
 
 extern uint32_t kernel_end;
 

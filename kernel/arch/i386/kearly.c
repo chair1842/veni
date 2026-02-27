@@ -17,45 +17,45 @@ static vfs_file_ops_t timer_ops = {
 
 void kearly() {
     terminal_initialize();
-    printf("Kernel early initialization started.\n");
+    dlg_log("Kernel early initialization started.\n");
     serial_init();
-    printf("Serial port initialized.\n");
+    dlg_log("Serial port initialized.\n");
 
     // Initialize PIC
     pic_remap(0x20, 0x28);
-    printf("PIC remapped.\n");
+    dlg_log("PIC remapped.\n");
     pic_disable();
-    printf("PIC disabled.\n");
+    dlg_log("PIC disabled.\n");
 
     // Initialize IDT
     idt_init();
-    printf("IDT initialized.\n");
+    dlg_log("IDT initialized.\n");
 
     pit_init(100); // Set PIT to 100Hz
-    printf("PIT initialized to 100Hz.\n");
+    dlg_log("PIT initialized to 100Hz.\n");
 
     // Unmask IRQs
     //irq_clear_mask(0); // PIT
     //printf("PIT IRQ unmasked.\n");
     irq_clear_mask(1); // Keyboard
-    printf("Keyboard IRQ unmasked.\n");
-    printf("IRQs unmasked.\n");
+    dlg_log("Keyboard IRQ unmasked.\n");
+    dlg_log("IRQs unmasked.\n");
     
     // Initialize physical memory manager
     // Start after kernel end, use first 64MB for now
     pmm_init((uint32_t)&kernel_end, 64 * 1024 * 1024);
-    printf("Physical Memory Manager initialized.\n");
+    dlg_log("Physical Memory Manager initialized.\n");
     
     // Initialize virtual memory manager
     vmm_init();
-    printf("Virtual Memory Manager initialized.\n");
+    dlg_log("Virtual Memory Manager initialized.\n");
     
     // Initialize kernel heap
     kheap_init();
-    printf("Heap initialized.\n");
+    dlg_log("Heap initialized.\n");
 
     vfs_init();
-    printf("Virtual Filesystem initialized.\n");
+    dlg_log("Virtual Filesystem initialized.\n");
 
     ramfs_init();
 
@@ -76,7 +76,7 @@ void kearly() {
     };
 
     vfs_mount(&ramfs_fs, "/");
-    printf("RAMFS mounted as root filesystem.\n");
+    dlg_log("RAMFS mounted as root filesystem.\n");
 
     dvcfs_init();
 
@@ -97,13 +97,13 @@ void kearly() {
     };
 
     vfs_mount(&dvcfs_fs, "/veni/dvcf");
-    printf("DVCFS mounted at /veni/dvcf.\n");
+    dlg_log("DVCFS mounted at /veni/dvcf.\n");
 
     dvcfs_regdvc("kbd", &kbd_ops, NULL);
-    printf("Keyboard device registered in DVCFS.\n");
+    dlg_log("Keyboard device registered in DVCFS.\n");
 
     dvcfs_regdvc("timer", &timer_ops, NULL);
-    printf("Timer device registered in DVCFS.\n");
+    dlg_log("Timer device registered in DVCFS.\n");
 
     keyboard_flush(); // Clear any buffered keys
 
@@ -116,8 +116,8 @@ void kearly() {
     io_wait();
 
     __asm__ volatile ("sti"); // Enable interrupts
-    printf("Interrupts enabled.\n");
+    dlg_log("Interrupts enabled.\n");
 
-    printf("Kernel early initialization complete.\n");
+    dlg_log("Kernel early initialization complete.\n");
     return;
 }
