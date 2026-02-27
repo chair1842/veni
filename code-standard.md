@@ -57,5 +57,5 @@ This document outlines the coding standards for the Veni hobby operating system 
 - **Commits**: Keep changes small and tested.
 - **Expansion**: This is a living document—update as needed.
 
-> Expanded from initial draft. :p
+> Expanded from initial draft.
 > thank you github copilot c:

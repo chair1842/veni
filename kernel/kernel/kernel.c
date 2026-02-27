@@ -5,6 +5,7 @@
 #include <kernel/kb_keys.h>
 #include <kernel/vfs.h>
 #include <string.h>
+#include <kernel/kdelog.h>
 
 // Main kernel entry point
 void kernel_main() {

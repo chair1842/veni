@@ -37,7 +37,8 @@ kernel/kb_keys.o \
 kernel/filesystem/vfs.o \
 kernel/filesystem/ramfs.o \
 kernel/filesystem/dvcfs.o \
-kernel/kpanic.o
+kernel/kpanic.o \
+kernel/kdelog.o
 
 OBJS=\
 $(ARCHDIR)/crti.o \
