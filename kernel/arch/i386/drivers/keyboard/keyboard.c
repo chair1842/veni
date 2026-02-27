@@ -6,8 +6,8 @@
 #define BUFFER_SIZE 128
 
 static KeyPacket_t buffer[BUFFER_SIZE];
-static int buffer_head = 0;
-static int buffer_tail = 0;
+static volatile int buffer_head = 0;
+static volatile int buffer_tail = 0;
 
 void buffer_push(KeyPacket_t c);
 bool buffer_empty();

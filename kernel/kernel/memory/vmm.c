@@ -42,7 +42,6 @@ void vmm_init() {
 }
 
 void map_page(uint32_t virtual_addr, uint32_t physical_addr, uint32_t flags) {
-    dlg_log("map_page called\n");
     uint32_t pd_index = virtual_addr >> 22;
     uint32_t pt_index = (virtual_addr >> 12) & 0x3FF;
 
@@ -66,7 +65,6 @@ void map_page(uint32_t virtual_addr, uint32_t physical_addr, uint32_t flags) {
 
     // Invalidate TLB entry
     asm volatile("invlpg (%0)" : : "r"(virtual_addr));
-    dlg_log("map_page done\n");
 }
 
 void unmap_page(uint32_t virtual_addr) {
