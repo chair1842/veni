@@ -53,10 +53,15 @@ inline bool buffer_empty() {
 
 KeyPacket_t buffer_pop() {
 	KeyPacket_t pkt = {0};
-	if (buffer_empty()) return pkt;
+	asm volatile ("cli");
+	if (buffer_empty()) {
+		asm volatile ("sti");
+		return pkt;
+	}
 
 	pkt = buffer[buffer_tail];
 	buffer_tail = (buffer_tail + 1) % BUFFER_SIZE;
+	asm volatile ("sti");
 
 	return pkt;
 }
