@@ -40,12 +40,11 @@ static KeyCode_t set1_scancode_to_keycode[128] = {
 
 inline void buffer_push(KeyPacket_t pkt) {
 	int next = (buffer_head + 1) % BUFFER_SIZE;
-	asm volatile ("cli");
+
 	if (next != buffer_tail) {
 		buffer[buffer_head] = pkt;
 		buffer_head = next;
 	}
-	asm volatile ("sti");
 }
 
 inline bool buffer_empty() {
@@ -56,10 +55,8 @@ KeyPacket_t buffer_pop() {
 	KeyPacket_t pkt = {0};
 	if (buffer_empty()) return pkt;
 
-	asm volatile ("cli");
 	pkt = buffer[buffer_tail];
 	buffer_tail = (buffer_tail + 1) % BUFFER_SIZE;
-	asm volatile ("sti");
 
 	return pkt;
 }
