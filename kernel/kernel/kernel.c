@@ -64,6 +64,36 @@ void kernel_main() {
         printf("Failed to open keyboard device\n");
     }
 
+    int timer = vfs_open("/veni/dvcf/timer");
+    dlg_log("opened timer device\n");
+    if (timer >= 0) {
+        printf("\n\nTimer device opened with fd %d\n", timer);
+        printf("Waiting for timer ticks... Press q to quit.\n");
+        dlg_log("entering timer read loop\n");
+
+        while (1) {
+            uint32_t ticks;
+            dlg_log("reading timer ticks\n");
+            vfs_read(timer, &ticks, sizeof(ticks));
+            dlg_log("timer tick read: %u\n", ticks);
+            if (ticks % 100 == 0) { // Print every second
+                printf("Timer tick: %u\n", ticks);
+            }
+
+            KeyPacket_t pkt = {0};
+            vfs_read(kbd, &pkt, sizeof(KeyPacket_t));
+
+            if (pkt.keycode == KEY_Q && pkt.pressed) {
+                dlg_log("q pressed, exiting timer loop\n");
+                break; // Quit on 'q' press
+            }
+        }
+
+        vfs_close(timer);
+    } else {
+        printf("Failed to open timer device\n");
+    }
+
     printf("\n\nIt is done\n");
     dlg_log("kernel_main completed\n");
 

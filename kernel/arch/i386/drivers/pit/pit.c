@@ -6,14 +6,20 @@ static volatile uint32_t tick_count = 0;
 
 /* IRQ0 handler for the PIT */
 void pit_handler() {
-    //tick_count++;
+    tick_count++;
 }
 
 /* Initialize the PIT to a given frequency (Hz) */
 void pit_init(uint32_t frequency) {
     if (frequency == 0) return;
 
+    if (frequency > 1193182) {
+        frequency = 1193182;
+    }
     uint16_t divisor = 1193182 / frequency;
+    if (divisor == 0) {
+        divisor = 1;
+    }
 
     // Set PIT to mode 2 (rate generator)
     outb(PIT_COMMAND, PIT_MODE);

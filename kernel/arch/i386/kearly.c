@@ -35,8 +35,8 @@ void kearly() {
     dlg_log("PIT initialized to 100Hz.\n");
 
     // Unmask IRQs
-    //irq_clear_mask(0); // PIT
-    //printf("PIT IRQ unmasked.\n");
+    irq_clear_mask(0); // PIT
+    dlg_log("PIT IRQ unmasked.\n");
     irq_clear_mask(1); // Keyboard
     dlg_log("Keyboard IRQ unmasked.\n");
     dlg_log("IRQs unmasked.\n");
