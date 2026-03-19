@@ -1,6 +1,7 @@
 #include <kernel/heap.h>
 #include <kernel/pmm.h>
 #include <kernel/vmm.h>
+#include <kernel/kdelog.h>
 #include <string.h>
 
 #define HEAP_START      0xD0000000
@@ -43,9 +44,11 @@ static void* sbrk(size_t size) {
 }
 
 void kheap_init() {
+    dlg_log("kheap_init\n");
     // Create initial heap block
     heap_start = sbrk(PAGE_SIZE);
     if (!heap_start) {
+        dlg_log("kheap_init failed\n");
         return;  // Failed to initialize heap
     }
 
@@ -91,7 +94,9 @@ static void split_block(block_header_t* block, size_t size) {
 }
 
 void* kmalloc(size_t size) {
+    dlg_log("kmalloc called\n");
     if (size == 0) {
+        dlg_log("kmalloc zero size\n");
         return NULL;
     }
 
@@ -130,6 +135,7 @@ void* kmalloc(size_t size) {
     split_block(block, size);
 
     block->is_free = 0;
+    dlg_log("kmalloc allocated block\n");
     return (void*)((uint8_t*)block + sizeof(block_header_t));
 }
 
@@ -155,7 +161,9 @@ static void merge_free_blocks(block_header_t* block) {
 }
 
 void kfree(void* ptr) {
+    dlg_log("kfree called\n");
     if (!ptr) {
+        dlg_log("kfree null ptr\n");
         return;
     }
 

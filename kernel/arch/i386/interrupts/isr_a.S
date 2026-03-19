@@ -8,31 +8,40 @@
  * ISR stub macros
  * ------------------------- */
 
+.macro irq_stub num
+.globl irq_stub_\num
+irq_stub_\num:
+    pusha                 # save eax, ecx, edx, ebx, esp, ebp, esi, edi
+    pushl $\num           # vector number
+    call irq_handler
+    add $4, %esp          # pop vector argument
+    popa                  # restore all registers
+    iret
+.endm
+
 .macro isr_err_stub num
 .globl isr_stub_\num
 isr_stub_\num:
-    pushl $\num        # interrupt number
-    call exception_handler
-    add $8, %esp       # pop int_no + error_code
+    # err code already on stack from CPU
+    pusha
+    pushl $\num
+    call exception_handler   # called with (int_no, err) — err is below pusha frame
+    add $4, %esp
+    popa
+    add $4, %esp             # discard CPU error code
     iret
 .endm
 
 .macro isr_no_err_stub num
 .globl isr_stub_\num
 isr_stub_\num:
+    pushl $0                 # fake error code for uniform stack layout
+    pusha
     pushl $\num
     call exception_handler
-    add $8, %esp
-    iret
-.endm
-
-.macro irq_stub num
-.globl irq_stub_\num
-irq_stub_\num:
-    pushl $0              # fake error code
-    pushl $\num           # vector number
-    call irq_handler
-    add $8, %esp
+    add $4, %esp
+    popa
+    add $4, %esp             # discard fake error code
     iret
 .endm
 

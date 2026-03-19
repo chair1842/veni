@@ -108,6 +108,7 @@ int printf(const char* restrict format, ...) {
 				unsigned int nibble = ((unsigned int)ptr >> ((9-i)*4)) & 0xF;
 				buffer[i] = nibble < 10 ? '0' + nibble : 'a' + (nibble - 10);
 			}
+			buffer[10] = '\0';
 			if (!print(buffer, 10))
 				return -1;
 			written += 10;
