@@ -1,4 +1,4 @@
-#include <kernel/pmm.h>
+#include <kernel/memory/pmm.h>
 #include <kernel/kdelog.h>
 
 static uint32_t* bitmap;

@@ -1,6 +1,6 @@
 #pragma once
 #include <stdint.h>
-#include <kernel/timer.h>
+#include <kernel/driver/timer.h>
 #include <kernel/io.h>
 #include <kernel/vfs.h>
 

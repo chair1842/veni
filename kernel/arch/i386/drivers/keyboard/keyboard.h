@@ -1,6 +1,6 @@
 #pragma once
 
-#include <kernel/keyboard.h>
+#include <kernel/driver/keyboard.h>
 #include <stdint.h>
 #include <kernel/io.h>
 #include <kernel/vfs.h>

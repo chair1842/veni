@@ -1,5 +1,5 @@
-#include <kernel/vmm.h>
-#include <kernel/pmm.h>
+#include <kernel/memory/vmm.h>
+#include <kernel/memory/pmm.h>
 #include <kernel/kdelog.h>
 
 // Page directory structure

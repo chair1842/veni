@@ -2,7 +2,7 @@
 #include <stdlib.h>
 
 #if defined(__is_libk)
-#include <kernel/heap.h>
+#include <kernel/memory/heap.h>
 #endif
 
 void *malloc(size_t size) {

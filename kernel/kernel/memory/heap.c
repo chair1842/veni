@@ -1,6 +1,6 @@
-#include <kernel/heap.h>
-#include <kernel/pmm.h>
-#include <kernel/vmm.h>
+#include <kernel/memory/heap.h>
+#include <kernel/memory/pmm.h>
+#include <kernel/memory/vmm.h>
 #include <kernel/kdelog.h>
 #include <string.h>
 
