@@ -1,4 +1,5 @@
 #include <kernel/io.h>
+#include <stdint.h>
 
 #define ATA_PRIMARY_BASE    0x1F0
 #define ATA_PRIMARY_CTRL    0x3F6
@@ -29,5 +30,7 @@
 #define ATA_CMD_IDENTIFY_PACKET 0xA1
 #define ATA_CMD_PACKET          0xA0
 
+// Detect if a drive is present at the given base and slave (0 for master, 1 for slave)
 int ata_detect(uint16_t base, int slave);
+// Read sectors using PIO mode. Returns number of bytes read or -1 on error.
 int ata_read_sectors(uint16_t base, int slave, uint32_t lba, uint8_t count, uint16_t *buf);

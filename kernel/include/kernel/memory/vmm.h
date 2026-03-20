@@ -14,10 +14,13 @@
 #define PTE_RW      0x2
 #define PTE_USER    0x4
 
-// Function declarations for Virtual Memory Manager
+// Initialize the virtual memory manager
 void vmm_init();
+// Map a virtual address to a physical address with given flags
 void map_page(uint32_t virtual_addr, uint32_t physical_addr, uint32_t flags);
+// Unmap a virtual address
 void unmap_page(uint32_t virtual_addr);
+// Get the physical address mapped to a virtual address, or 0 if not mapped
 uint32_t get_physical_address(uint32_t virtual_addr);
 
 #endif
