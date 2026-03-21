@@ -1,5 +1,4 @@
 #include "keyboard.h"
-#include <stdio.h>
 
 #define DATA_PORT   0x60
 #define STATUS_PORT 0x64

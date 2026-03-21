@@ -1,3 +1,4 @@
+/* Keycode to ASCII conversion */
 #include <kernel/kb_keys.h>
 #include <kernel/kdelog.h>
 #include <stdio.h>

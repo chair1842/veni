@@ -30,7 +30,8 @@
 #define ATA_CMD_IDENTIFY_PACKET 0xA1
 #define ATA_CMD_PACKET          0xA0
 
-// Detect if a drive is present at the given base and slave (0 for master, 1 for slave)
+// Detect if a drive is present at the given base and slave (0 for master, 1 for slave).
+// Returns 0=ATA, 1=ATAPI, -1=nothing
 int ata_detect(uint16_t base, int slave);
-// Read sectors using PIO mode. Returns number of bytes read or -1 on error.
+// Read 'count' 512-byte sectors from LBA into buf
 int ata_read_sectors(uint16_t base, int slave, uint32_t lba, uint8_t count, uint16_t *buf);
