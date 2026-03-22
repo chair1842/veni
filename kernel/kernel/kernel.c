@@ -5,6 +5,7 @@
 #include <kernel/kb_keys.h>
 #include <kernel/filesystem/vfs.h>
 #include <kernel/drivers/ata_atapi/ata_pio.h>
+#include <kernel/drivers/ata_atapi/atapi.h>
 #include <string.h>
 #include <kernel/kdelog.h>
 
@@ -26,11 +27,23 @@ void kernel_main() {
             while (1) {}
         }
 
-        uint8_t *bytes = (uint8_t *)buf;
-        if (bytes[510] == 0x55 && bytes[511] == 0xAA) {
-            printf("MBR signature found\n");
-        } else {
-            printf("MBR signature not found\n");
+        if (type == 0) {
+            uint8_t *bytes = (uint8_t *)buf;
+            if (bytes[510] == 0x55 && bytes[511] == 0xAA) {
+                printf("MBR signature found\n");
+            } else {
+                printf("MBR signature not found\n");
+            }
+        } else if (type == 1) {
+            uint8_t buf[2048];
+            if (atapi_read_sector(ATA_SECONDARY_BASE, 16, buf) < 0) {
+                printf("ATAPI read error\n");
+            } else if (buf[1] == 'C' && buf[2] == 'D' &&
+                       buf[3] == '0' && buf[4] == '0' && buf[5] == '1') {
+                printf("ISO 9660 signature found\n");
+            } else {
+                printf("Not an ISO 9660 disc\n");
+            }
         }
     }
 
