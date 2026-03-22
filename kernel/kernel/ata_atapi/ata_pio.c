@@ -24,9 +24,11 @@ static void ata_delay(uint16_t ctrl) {
 }
 
 int ata_detect(uint16_t base, int slave) {
+    uint16_t ctrl = (base == ATA_PRIMARY_BASE) ? ATA_PRIMARY_CTRL : ATA_SECONDARY_CTRL;
+
     // Select drive (0xA0 = master, 0xB0 = slave)
     outb(base + ATA_REG_DRIVE, slave ? 0xB0 : 0xA0);
-    ata_delay(base + 0x206); // use ctrl port offset
+    ata_delay(ctrl); // use ctrl port offset
 
     // Zero out registers
     outb(base + ATA_REG_SECCOUNT, 0);
@@ -36,7 +38,7 @@ int ata_detect(uint16_t base, int slave) {
 
     // Send IDENTIFY
     outb(base + ATA_REG_COMMAND, ATA_CMD_IDENTIFY);
-    ata_delay(base + 0x206);
+    ata_delay(ctrl);
 
     // No drive present
     if (inb(base + ATA_REG_STATUS) == 0x00) return -1;
@@ -59,6 +61,8 @@ int ata_detect(uint16_t base, int slave) {
 }
 
 int ata_read_sectors(uint16_t base, int slave, uint32_t lba, uint8_t count, uint16_t *buf) {
+    uint16_t ctrl = (base == ATA_PRIMARY_BASE) ? ATA_PRIMARY_CTRL : ATA_SECONDARY_CTRL;
+
     ata_poll_bsy(base);
 
     // Select drive + top 4 bits of LBA, enable LBA mode (bit 6)
@@ -71,7 +75,7 @@ int ata_read_sectors(uint16_t base, int slave, uint32_t lba, uint8_t count, uint
     outb(base + ATA_REG_COMMAND,  ATA_CMD_READ_PIO);
 
     for (int s = 0; s < count; s++) {
-        ata_delay(base + 0x206);
+        ata_delay(ctrl);
         if (ata_poll_drq(base) < 0) return -1;
 
         // Read 256 words = 512 bytes

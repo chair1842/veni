@@ -4,7 +4,7 @@
 #include <kernel/tty.h>
 #include <kernel/kb_keys.h>
 #include <kernel/vfs.h>
-#include <kernel/ata_pio.h>
+#include <kernel/ata_atapi/ata_pio.h>
 #include <string.h>
 #include <kernel/kdelog.h>
 
@@ -14,18 +14,26 @@ void kernel_main() {
     terminal_clear();
     dlg_log("terminal cleared\n");
 
-    uint16_t buf[256]; // one sector
-    ata_read_sectors(ATA_PRIMARY_BASE, 0, 0, 1, buf);
-
-    uint8_t *bytes = (uint8_t *)buf;
-    if (bytes[510] == 0x55 && bytes[511] == 0xAA) {
-        printf("MBR signature found: 0x%02X%02X\n", bytes[511], bytes[510]);
+    int type = ata_detect(ATA_SECONDARY_BASE, 0);
+    if (type == -1) {
+        printf("No ATA device found\n");
     } else {
-        printf("MBR signature not found: 0x%02X%02X\n", bytes[511], bytes[510]);
+        printf("ATA device type: %d\n", type); // 0=ATA, 1=ATAPI
+
+        uint16_t buf[256];
+        if (ata_read_sectors(ATA_SECONDARY_BASE, 0, 0, 1, buf) < 0) {
+            printf("ATA read error\n");
+            while (1) {}
+        }
+
+        uint8_t *bytes = (uint8_t *)buf;
+        if (bytes[510] == 0x55 && bytes[511] == 0xAA) {
+            printf("MBR signature found\n");
+        } else {
+            printf("MBR signature not found\n");
+        }
     }
 
-    printf("\n\nIt is done\n");
-    dlg_log("kernel_main completed\n");
-
-    while (1) {} // never return
+    printf("It is done\n");
+    while (1) {}
 }

@@ -1,3 +1,6 @@
+#ifndef ATA_PIO_H
+#define ATA_PIO_H
+
 #include <kernel/io.h>
 #include <stdint.h>
 
@@ -35,3 +38,5 @@
 int ata_detect(uint16_t base, int slave);
 // Read 'count' 512-byte sectors from LBA into buf
 int ata_read_sectors(uint16_t base, int slave, uint32_t lba, uint8_t count, uint16_t *buf);
+
+#endif
