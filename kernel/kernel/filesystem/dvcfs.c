@@ -1,6 +1,6 @@
 /* DVCFS Implementation */
-#include "dvcfs.h"
-#include <kernel/vfs.h>
+#include <kernel/filesystem/dvcfs.h>
+#include <kernel/filesystem/vfs.h>
 #include <kernel/kdelog.h>
 #include <stdio.h>
 #include <stdlib.h>

@@ -3,8 +3,8 @@
 #include <stdio.h>
 #include <kernel/tty.h>
 #include <kernel/kb_keys.h>
-#include <kernel/vfs.h>
-#include <kernel/ata_atapi/ata_pio.h>
+#include <kernel/filesystem/vfs.h>
+#include <kernel/drivers/ata_atapi/ata_pio.h>
 #include <string.h>
 #include <kernel/kdelog.h>
 

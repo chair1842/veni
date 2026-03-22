@@ -1,9 +1,8 @@
 /* Virtual File System implementation */
 
-#include <kernel/vfs.h>
+#include <kernel/filesystem/vfs.h>
 #include <kernel/io.h>
 #include <kernel/kdelog.h>
-#include "ramfs.h"
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>

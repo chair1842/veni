@@ -2,7 +2,7 @@
 #include <stdint.h>
 #include <kernel/drivers/timer.h>
 #include <kernel/io.h>
-#include <kernel/vfs.h>
+#include <kernel/filesystem/vfs.h>
 
 #define PIT_CHANNEL0    0x40
 #define PIT_COMMAND     0x43

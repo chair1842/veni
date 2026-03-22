@@ -19,7 +19,7 @@ This document outlines the coding standards for the Veni hobby operating system 
 - **Enums**: 
 - **Files**: Match the main struct or module name (e.g., `vfs.h`/`vfs.c`).
 - **Globals**: Prefix with module name implicitly (e.g., `vfs_files`). Minimize globals.
-- **Headers**: Guards like `#ifndef _KERNEL_VFS_H` (underscore-separated, ALL_CAPS). Do not use `#pragma once` (bad experiences in this project).
+- **Headers**: Guards like `#ifndef KERNEL_VFS_H` (underscore-separated, ALL_CAPS). Do not use `#pragma once` (bad experiences in this project).
 
 ## Comments
 
@@ -30,7 +30,7 @@ This document outlines the coding standards for the Veni hobby operating system 
 
 ## File Organization
 
-- **Includes**: Order: freestanding/system headers first (`<stdio.h>`), then public headers (`<kernel/vfs.h>`), then local headers (`"ramfs.h"`).
+- **Includes**: Order: freestanding/system headers first (`<stdio.h>`), then public headers (`<kernel/filesystem/vfs.h>`), then local headers (`"ramfs.h"`).
 - **Prototypes**: Declare in headers, implement in sources.
 - **Function Args**: For no arguments, leave empty (e.g., `void func()` not `void func(void)`).
 - **Static**: Use for file-private functions and variables.

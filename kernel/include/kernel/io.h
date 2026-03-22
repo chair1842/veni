@@ -1,5 +1,5 @@
-#ifndef _KERNEL_IO_H
-#define _KERNEL_IO_H
+#ifndef KERNEL_IO_H
+#define KERNEL_IO_H
 
 #include <stdint.h>
 

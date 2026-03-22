@@ -8,10 +8,10 @@
 #include "interrupts/idt.h"
 #include "interrupts/pic.h"
 #include "drivers/pit/pit.h"
-#include <kernel/vfs.h>
-#include "../../kernel/filesystem/ramfs.h"
-#include <kernel/vfs.h>
-#include "../../kernel/filesystem/dvcfs.h"
+#include <kernel/filesystem/vfs.h>
+#include <kernel/filesystem/ramfs.h>
+#include <kernel/filesystem/vfs.h>
+#include <kernel/filesystem/dvcfs.h>
 #include "drivers/keyboard/keyboard.h"
 #include <stdlib.h>
 #include <string.h>

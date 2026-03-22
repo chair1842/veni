@@ -1,7 +1,7 @@
 /* RAMFS definitions */
 #ifndef KERNEL_FILESYSTEM_RAMFS_H
 #define KERNEL_FILESYSTEM_RAMFS_H
-#include <stddef.h>
+#include <kernel/filesystem/vfs.h>
 
 void ramfs_init();
 int ramfs_create(vfs_filesystem_t *fs, const char *path);

@@ -1,6 +1,6 @@
 /* RAMFS filesystem implementation */
-
-#include <kernel/vfs.h>
+#include <kernel/filesystem/ramfs.h>
+#include <kernel/filesystem/vfs.h>
 #include <kernel/kdelog.h>
 #include <stdio.h>
 #include <stdlib.h>

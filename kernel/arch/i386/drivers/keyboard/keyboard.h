@@ -3,7 +3,7 @@
 #include <kernel/drivers/keyboard.h>
 #include <stdint.h>
 #include <kernel/io.h>
-#include <kernel/vfs.h>
+#include <kernel/filesystem/vfs.h>
 #include <string.h>
 
 void keyboard_handler();

@@ -5,7 +5,7 @@ DVCF means Device File
 #ifndef KERNEL_FILESYSTEM_DVCFS_H
 #define KERNEL_FILESYSTEM_DVCFS_H
 
-#include <kernel/vfs.h>
+#include <kernel/filesystem/vfs.h>
 
 // initialize dvcfs
 void dvcfs_init();
