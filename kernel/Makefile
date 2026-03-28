@@ -38,9 +38,7 @@ kernel/filesystem/vfs.o \
 kernel/filesystem/ramfs.o \
 kernel/filesystem/dvcfs.o \
 kernel/kpanic.o \
-kernel/kdelog.o \
-kernel/drivers/ata_atapi/ata_pio.o \
-kernel/drivers/ata_atapi/atapi.o \
+kernel/kdelog.o 
 
 OBJS=\
 $(ARCHDIR)/crti.o \
